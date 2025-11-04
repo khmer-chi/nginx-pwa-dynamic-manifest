@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal PWA 示例</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="/icon1.png" type="image/png">
+</head>
+<body>
+<h1>PWA 参数： <span id="param"></span></h1>
+<script>
+  const p = new URLSearchParams(location.search);
+  document.getElementById('param').textContent = p.get('task') || p.get('from') || '无';
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('SW registered: ', reg))
+      .catch(err => console.log('SW registration failed: ', err));
+  });
+}
+</script>
+</body>
+</html>
